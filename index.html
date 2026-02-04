@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Time Dashboard</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+    h1 { margin-bottom: 20px; }
+    .section { margin-top: 30px; }
+    .section h2 {
+        margin-bottom: 10px;
+        border-bottom: 1px solid #444;
+        padding-bottom: 5px;
+    }
+    .clock {
+        background: #1f1f1f;
+        margin: 10px auto;
+        padding: 12px;
+        border-radius: 8px;
+        width: 460px;
+        font-size: 18px;
+    }
+    .states {
+        font-size: 13px;
+        color: #bbb;
+        margin-top: 8px;
+        line-height: 1.4;
+    }
+    .diff {
+        font-size: 14px;
+        color: #9aa;
+    }
+</style>
+</head>
+<body>
+
+<h1>🌍 Global Time Zones</h1>
+
+<div class="section">
+    <h2>🇺🇸 United States</h2>
+
+    <div class="clock" id="pacific"></div>
+    <div class="states">
+        CA – California, WA – Washington, OR – Oregon, NV – Nevada (most), ID – Idaho (part)
+    </div>
+
+    <div class="clock" id="mountain"></div>
+    <div class="states">
+        CO – Colorado, UT – Utah, WY – Wyoming, MT – Montana, NM – New Mexico,  
+        AZ – Arizona (no DST), ID – Idaho (part)
+    </div>
+
+    <div class="clock" id="central"></div>
+    <div class="states">
+        TX – Texas, OK – Oklahoma, KS – Kansas, NE – Nebraska, SD – South Dakota,  
+        ND – North Dakota, MN – Minnesota, IA – Iowa, MO – Missouri, AR – Arkansas,  
+        LA – Louisiana, WI – Wisconsin, IL – Illinois, MS – Mississippi, AL – Alabama,  
+        TN – Tennessee (part), KY – Kentucky (part), IN – Indiana (part)
+    </div>
+
+    <div class="clock" id="eastern"></div>
+    <div class="states">
+        NY – New York, NJ – New Jersey, PA – Pennsylvania, FL – Florida (part),  
+        GA – Georgia, SC – South Carolina, NC – North Carolina, VA – Virginia,  
+        WV – West Virginia, OH – Ohio, MI – Michigan, IN – Indiana (part),  
+        KY – Kentucky (part), TN – Tennessee (part), ME – Maine, VT – Vermont,  
+        NH – New Hampshire, MA – Massachusetts, RI – Rhode Island, CT – Connecticut,  
+        MD – Maryland, DE – Delaware, DC – District of Columbia
+    </div>
+</div>
+
+<div class="section">
+    <h2>🌎 Americas</h2>
+    <div class="clock" id="mexico"></div>
+    <div class="clock" id="brazil"></div>
+    <div class="clock" id="argentina"></div>
+</div>
+
+<div class="section">
+    <h2>🇪🇺 Europe</h2>
+    <div class="clock" id="uk"></div>
+    <div class="clock" id="germany"></div>
+    <div class="clock" id="france"></div>
+</div>
+
+<div class="section">
+    <h2>🌏 Asia</h2>
+    <div class="clock" id="india"></div>
+    <div class="clock" id="china"></div>
+    <div class="clock" id="japan"></div>
+</div>
+
+<div class="section">
+    <h2>🇦🇺 Australia</h2>
+    <div class="clock" id="sydney"></div>
+</div>
+
+<script>
+function formatTime(zone) {
+    return new Intl.DateTimeFormat('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+        timeZone: zone
+    }).format(new Date());
+}
+
+function hourDiffFromMountain(zone) {
+    const now = new Date();
+    const mt = new Date(now.toLocaleString("en-US", { timeZone: "America/Denver" }));
+    const target = new Date(now.toLocaleString("en-US", { timeZone: zone }));
+    const diff = Math.round((target - mt) / (1000 * 60 * 60));
+    if (diff === 0) return "Same as Mountain";
+    return (diff > 0 ? "+" : "") + diff + " hrs vs MT";
+}
+
+function setClock(id, label, zone) {
+    document.getElementById(id).innerHTML =
+        label + ": " + formatTime(zone) +
+        "<div class='diff'>" + hourDiffFromMountain(zone) + "</div>";
+}
+
+function updateClocks() {
+    setClock("pacific", "Pacific (US)", "America/Los_Angeles");
+    setClock("mountain", "Mountain (US)", "America/Denver");
+    setClock("central", "Central (US)", "America/Chicago");
+    setClock("eastern", "Eastern (US)", "America/New_York");
+
+    setClock("mexico", "Mexico City, MX", "America/Mexico_City");
+    setClock("brazil", "São Paulo, BR", "America/Sao_Paulo");
+    setClock("argentina", "Buenos Aires, AR", "America/Argentina/Buenos_Aires");
+
+    setClock("uk", "London, UK", "Europe/London");
+    setClock("germany", "Berlin, DE", "Europe/Berlin");
+    setClock("france", "Paris, FR", "Europe/Paris");
+
+    setClock("india", "India (IST)", "Asia/Kolkata");
+    setClock("china", "China (CST)", "Asia/Shanghai");
+    setClock("japan", "Tokyo, JP", "Asia/Tokyo");
+
+    setClock("sydney", "Sydney, AU", "Australia/Sydney");
+}
+
+updateClocks();
+setInterval(updateClocks, 1000);
+</script>
+
+</body>
+</html>
